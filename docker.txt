@@ -1,0 +1,13 @@
+// Cara pull image
+- docker pull <nama0image>: <version>
+- docker pull postgres:15
+
+// Cara create container postgres
+- docker run --name <container-name> -e POSTGRES_PASSWORD=yourpassword -p <host-port>:<container-port>
+<image-name>:<version>
+- docker run --name postgres_container -e POSTGRES_PASSWORD=admin -p 6543:5432 postgres
+
+// Cara bind volume ke container
+- docker run --name <container-name> -e POSTGRES_PASSWORD=yourpassword -p <host-port>:<container-port> -v <path-local>:<path-container>
+<image-name>:<version>
+- docker run --name postgres_container -e POSTGRES_PASSWORD=admin -p 6543:5432 -v postgres_volume:/var/lib/postgres/data postgres
